@@ -4,12 +4,12 @@ summary: I encoded 6,765 binary compounds as 3D grids and studied how well model
 category: Scientific ML
 role: Research Intern
 team: IISc Bangalore
-dates: Jun – Aug 2025
+dates: May – Jul 2025
 featured: 2
 study: true
 status: Internship research
 tools: [3D CNNs, Autoencoders, Conditional GANs]
-checked: "2026-12-27"
+checked: "2026-12-28"
 ---
 ## Two descriptions of a crystal
 

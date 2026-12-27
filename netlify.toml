@@ -3,6 +3,7 @@
   publish = "dist"
 
 [build.environment]
+  SITE_URL = "https://gauravsrc.netlify.app"
   NODE_VERSION = "24.24.0"
   ASTRO_TELEMETRY_DISABLED = "1"
 

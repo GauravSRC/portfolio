@@ -23,9 +23,9 @@ npm test
 npm run preview
 ```
 
-Run `npm run assets` before the final build whenever the public résumé, introduction or hero art changes. This regenerates the committed one-page PDF and sharing image with Chromium. Inspect both, then rebuild to copy them into `dist/`.
+Run `npm run assets` before the final build whenever the introduction or robot changes. This regenerates the sharing image with Chromium. For a new résumé, replace the approved PDF and run `python scripts/resume.py` with PyMuPDF installed. See the [content guide](docs/content-guide.md) for the preview files to commit.
 
-Push reviewed changes to `main`. After the [one-time Netlify import](docs/deployment.md), each production push rebuilds from the lockfile. See [editing instructions](docs/content-guide.md), [sources](docs/content-sources.md) and [validation](docs/verification.md).
+The public site is [gauravsrc.netlify.app](https://gauravsrc.netlify.app/). Push reviewed changes to `main` and check the [Netlify deployment](docs/deployment.md). See [editing instructions](docs/content-guide.md), [sources](docs/content-sources.md) and [validation](docs/verification.md).
 
 ## Maintenance
 

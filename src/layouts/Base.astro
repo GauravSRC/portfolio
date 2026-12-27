@@ -3,11 +3,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile';
 import '../styles/global.css';
+import '../styles/motion.css';
 
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const image = Astro.site ? new URL('/social.png', Astro.site).href : undefined;
+const revision = process.env.COMMIT_REF;
 const structured = {
   '@context':'https://schema.org',
   '@graph':[
@@ -25,6 +27,7 @@ const structured = {
     <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {revision && /^[a-f0-9]{40}$/i.test(revision) && <meta name="revision" content={revision} />}
     {(!__INDEX_SITE__ || noindex) && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -54,5 +57,8 @@ const structured = {
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

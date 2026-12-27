@@ -10,10 +10,11 @@
 | Project summaries and case studies | `src/content/work/*.md` |
 | Project schema and visibility | `src/content.config.ts` and `src/data/work.ts` |
 | About text and portrait | `src/components/Contact.astro` and `src/assets/portrait.png` |
-| Lattice and cover illustrations | `src/art/lattice.ts` and `src/art/studies.ts` |
+| Robot, interactions and project covers | `src/components/Robot.astro`, `src/scripts/robot.ts`, `src/scripts/motion.ts`, `src/styles/motion.css` and `src/art/studies.ts` |
 | Design tokens, spacing and breakpoints | `src/styles/global.css` and `src/styles/pages.css` |
 | HTML résumé and print layout | `src/pages/resume/index.astro` and `src/styles/resume.css` |
-| PDF and social rendering | `scripts/render.mjs` |
+| Public résumé and preview generation | `public/Gaurav_Singh_Resume.pdf` and `scripts/resume.py` |
+| Social image | `scripts/render.mjs` |
 
 ## Publish a project
 
@@ -26,6 +27,11 @@
 
 ## Regenerate public files
 
-Run `npx playwright install chromium` once. Run `npm run assets` after a change affecting the résumé or preview, then `npm run build`. Review `public/Gaurav_Singh_Resume.pdf` for a single clean page, selectable text, valid destinations and approved public details. Check `public/social.png` at 1200 × 630. Commit both generated files if changed. Assets are versioned so the hosting build needs no browser.
+Run `npx playwright install chromium` once. Use `npm run assets` to refresh `public/social.png` at 1200 × 630. This does not modify the résumé.
 
-The source résumé is never copied into the site. The public version uses approved profile fields, roles, selected summaries and contribution links. Keep local reference material under the ignored `.reference/` directory or outside the repository.
+The download is the approved PDF. The web view uses vector outlines of the same pages with link positions and an accessible transcript. Changes to the experience table do not automatically edit this file. Keep the source outside Git or under `.reference/`.
+
+1. Review the updated PDF for personal details, dates, typography and working links. Replace `public/Gaurav_Singh_Resume.pdf` with the approved copy.
+2. Locally install PyMuPDF in your Python environment if needed with `python -m pip install PyMuPDF`. Run `python scripts/resume.py` from the project root.
+3. Review the files in `public/resume-pages/`. Remove any obsolete page assets if the document got shorter. Run `npm run build` and `npm test`.
+4. Commit the approved PDF, the matching SVGs and `src/data/resume.json` together. Everything in those files is public. Netlify needs neither Python nor a browser.

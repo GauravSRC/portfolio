@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
+import { readFile } from 'node:fs/promises';
 import { chromium, firefox } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { serve } from './serve.mjs';
@@ -37,6 +38,17 @@ async function checkSite(engine) {
         if (overflow>0) failures.push([path,width,'horizontal overflow',overflow]);
       }
       if (!chromiumRun) continue;
+      if (path === '/resume/') {
+        const pages = JSON.parse(await readFile('src/data/resume.json','utf8'));
+        assert.equal(await page.locator('.cv-sheet').count(),pages.length);
+        assert.equal(await page.locator('.cv-sheet a').count(),pages.flatMap(p=>p.links).length);
+        await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
+        const download = page.waitForEvent('download');
+        await page.locator('a[download]').click();
+        const file = await download;
+        assert.equal(file.suggestedFilename(),'Gaurav_Singh_Resume.pdf');
+        assert.ok((await readFile('public/Gaurav_Singh_Resume.pdf')).equals(await readFile(await file.path())));
+      }
       const info = await page.evaluate(()=>({
         ids:[...document.querySelectorAll('[id]')].map(e=>location.pathname+'#'+e.id),
         links:[...document.links].map(a=>a.getAttribute('href')),
@@ -74,6 +86,9 @@ async function checkSite(engine) {
     assert.equal(await shown.count(),allCount);
     await page.setViewportSize({width:390,height:844});
     await page.goto('/');
+    assert.ok(await page.locator('.hero-art').isVisible());
+    await page.mouse.move(100,200);
+    assert.equal(await page.locator('.expression').evaluate(el=>getComputedStyle(el).transform),'none');
     const menu=page.locator('.menu');
     await page.keyboard.press('Tab');
     assert.equal(await page.locator('.skip:focus-visible').count(),1);
@@ -99,6 +114,13 @@ async function checkSite(engine) {
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
     await page.locator('.copy').click();
     await page.getByText('Clipboard unavailable.',{exact:false}).waitFor();
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+    await page.locator('.hero-art').scrollIntoViewIfNeeded();
+    await page.mouse.move(20,120);
+    await page.waitForFunction(()=>document.querySelector('.expression').style.transform.startsWith('translate(-'));
+    await page.mouse.move(380,450);
+    await page.waitForFunction(()=>/^translate\([1-9]/.test(document.querySelector('.expression').style.transform));
     const disabled=await browser.newPage({javaScriptEnabled:false,baseURL:origin,viewport:{width:320,height:600}});
     await disabled.goto('/work/');
     assert.equal(await disabled.locator('.work-card:visible').count(),allCount);

@@ -1,9 +1,8 @@
 import type { APIRoute } from 'astro';
-import { lattice } from '../../art/lattice';
 import { covers } from '../../art/studies';
 
 export function getStaticPaths() {
-  return [...covers, {id: 'lattice', svg: lattice}].map(({id, svg}) => ({
+  return covers.map(({id, svg}) => ({
     params: {figure: id}, props: {svg}
   }));
 }

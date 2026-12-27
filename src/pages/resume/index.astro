@@ -2,45 +2,45 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { profile } from '../../data/profile';
-import { experience } from '../../data/experience';
-import { contributions } from '../../data/contributions';
-import { projects, pagePath } from '../../data/work';
+import pages from '../../data/resume.json';
 import '../../styles/resume.css';
-const selected = (await projects()).filter(p=>p.data.featured && p.data.study);
 ---
-<Base title={'Résumé — '+profile.name} description={profile.name+' at '+profile.institution+'. Experience, education, projects and open-source contributions.'}>
+<Base title={'Résumé — '+profile.name} description={profile.name+' at '+profile.institution+'. Read my résumé or download the original PDF.'}>
   <div class="wrap inner cv">
+    <a class="back" href="/"><Icon name="back" size={17}/> Home</a>
     <div class="cv-controls">
-      <a class="back" href="/"><Icon name="back" size={17}/> Home</a>
-      <a class="btn primary" href={profile.pdf} download><Icon name="download" /> Download PDF</a>
-    </div>
-    <article>
-      <h1>{profile.name}</h1>
-      <p class="position mono">{profile.positioning}</p>
-      <div class="cv-contact">
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={profile.github}>GitHub <Icon name="external" size={15}/></a>
-        <a href={profile.linkedin}>LinkedIn <Icon name="external" size={15}/></a>
+      <h1>Résumé<span>.</span></h1>
+      <div class="cv-actions">
+        <a class="link" href={profile.pdf}>Open PDF <Icon name="external" size={16}/></a>
+        <a class="btn primary" href={profile.pdf} download><Icon name="download" /> Download PDF</a>
       </div>
-      <h2>Education</h2>
-      <div class="cv-heading"><h3>{profile.institution}</h3><span>{profile.years}</span></div>
-      <p>{profile.degree} · Expected graduation {profile.graduation}</p>
-      <h2>Experience and leadership</h2>
-      {experience.map(e=><section>
-        <div class="cv-heading"><h3>{e.organization}</h3><span>{e.dates}</span></div>
-        <div class="cv-role">{e.role}</div>
-        <p>{e.description}</p>
-      </section>)}
-      <h2>Selected work</h2>
-      {selected.map(p=><section>
-        <h3>
-          <a class="screen-link" href={pagePath(p)}>{p.data.title} <Icon name="arrow" size={16}/></a>
-          <span class="print-title">{p.data.title}</span>
-        </h3>
-        <p>{p.data.summary}</p>
-      </section>)}
-      <h2>Open source</h2>
-      {contributions.map(pr=><div class="cv-pr"><a href={pr.url}>{pr.repo} #{pr.number}</a> · {pr.title} ({pr.status.toLowerCase()})</div>)}
-    </article>
+    </div>
+    <div class="cv-toolbar">
+      <span class="mono">{profile.name} · {pages.length} pages</span>
+      <button hidden type="button" aria-controls="sheets" aria-pressed="false" class="link">
+        <Icon name="search" size={16}/><span>Zoom in</span>
+      </button>
+    </div>
+    <div id="sheets" role="region" aria-label="Résumé pages" tabindex="0">
+      {pages.map((page,i)=>
+        <section class="cv-sheet" aria-label={'Page '+(i+1)}>
+          <img src={page.src} width={page.width} height={page.height} alt="" loading={i===0?'eager':'lazy'} />
+          <p class="sr-only">{page.text}</p>
+          {page.links.map(({box,url,label})=>
+            <a href={url} aria-label={label} title={label}
+              style={`left:${box[0]}%;top:${box[1]}%;width:${box[2]}%;height:${box[3]}%`}></a>)}
+        </section>
+      )}
+    </div>
   </div>
 </Base>
+<script>
+  const zoom = document.querySelector<HTMLButtonElement>('.cv-toolbar button')!;
+  const sheets = document.getElementById('sheets')!;
+  zoom.hidden=false;
+  zoom.addEventListener('click',()=>{
+    const enlarged = sheets.classList.toggle('enlarged');
+    zoom.setAttribute('aria-pressed',String(enlarged));
+    zoom.querySelector('span')!.textContent=enlarged?'Fit width':'Zoom in';
+  });
+</script>

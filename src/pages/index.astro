@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import WorkCard from '../components/WorkCard.astro';
 import Contact from '../components/Contact.astro';
+import Robot from '../components/Robot.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/work';
 import { experience, interests } from '../data/experience';
@@ -28,10 +29,7 @@ const featured = (await projects()).filter(p=>p.data.featured);
           </div>
         </div>
       </div>
-      <figure class="hero-art">
-        <img src="/figures/lattice.svg" alt="" width="520" height="430" fetchpriority="high" />
-        <figcaption class="mono">Crystal lattice <span>/</span> Illustration</figcaption>
-      </figure>
+      <Robot />
     </section>
     <section id="work" class="section selected">
       <div class="section-title">

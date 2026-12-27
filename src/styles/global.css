@@ -110,11 +110,6 @@ header nav a:last-child:hover {color:var(--accent)}
 .hero-actions {gap:14px;flex-wrap:wrap;margin-top:32px}
 .socials:before {content:"";height:26px;width:1px;background:var(--line);margin-inline:9px 13px}
 .socials a {color:var(--muted)}
-.hero-art {position:relative}
-.hero-art img {width:100%;height:auto}
-.hero-art figcaption {text-align:center;color:var(--subtle);font-size:.875rem;margin-top:5px}
-.hero-art figcaption span {margin:0 6px;color:var(--accent)}
-[data-theme=light] .hero-art img {filter:contrast(1.25) brightness(.78)}
 
 /* Work and home sections */
 .section {padding-block:var(--section);border-top:1px solid var(--line)}
@@ -191,7 +186,6 @@ footer a {font-size:.94rem}
   .hero {position:relative;display:block}
   .hero-text {max-width:600px}
   .hero h1 {font-size:clamp(3.2rem,9vw,4.6rem)}
-  .hero-art {display:none}
   .hero-actions {gap:12px}
   .socials:before {display:block;margin-inline:8px}
   .card-body {padding:20px 20px 0}
@@ -251,5 +245,4 @@ footer a {font-size:.94rem}
   button,.btn,.work-card:not(.compact) {border:1px solid ButtonText}
   button[aria-pressed=true] {outline:2px solid Highlight}
   .icon {stroke:currentColor}
-  .hero-art {visibility:hidden}
 }

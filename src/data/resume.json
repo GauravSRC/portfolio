@@ -1,0 +1,218 @@
+[
+  {
+    "src": "/resume-pages/page-1.svg",
+    "width": 612.0,
+    "height": 792.0,
+    "text": "Gaurav Singh\n# gauravsingh70800@gmail.com\n +91-7080065387\nï linkedin.com/in/gaurav-singh-rc\n§ github.com/GauravSRC\nEducation\nIndian Institute of Technology (BHU), Varanasi\n2023 – 2028\nIntegrated Dual Degree (B.Tech + M.Tech)\nCathedral Senior Secondary School – CBSE XII: 91.2% (2023) | CBSE X: 94.2% (2021)\nExperience\nGoogle Summer of Code (GSoC) 2026 Contributor – OpenMS Inc.\nMay 2026 – Aug. 2026\nOptimizing Casanovo for Real-Time De Novo Peptide Sequencing\n| Final Report\nRemote\n– Profiled the transformer inference pipeline with torch.profiler: found the GPU at 12% utilization, bottlenecked by CPU dispatch\n(13.5k kernel launches/spectrum) in the AR beam-search decode loop.\n– Cut per-spectrum latency from 377 ms to 4.47 ms (84×) and raised throughput from 2.6 to 226 spec/s at batch size 1 (1,218\nspec/s at bs=512) via NAR decoding, torch.compile (fullgraph), BF16, FlashAttention and a single CUDA Graph replay.\n– Built a reusable knowledge-distillation pipeline (weight inheritance, CTC + logit KD + intermediate KD); 4-layer student with 45%\nof parameters runs 1.7–2.2× faster, and KD beat plain CTC training at equal compute.\nResearch Intern – Indian Institute of Science (IISc), Bangalore\nMay 2025 – Jul. 2025\nAI for Materials Discovery – Crystal Structure Prediction\nBangalore, India\n– Built an end-to-end pipeline using 3D voxel representations of crystal structures; curated 6,765 binary compounds from the\nMaterials Project API, filtered on energy-above-hull, formation energy and structural stability.\n– Trained 3D convolutional autoencoders for lattice-parameter regression (R2 > 0.99) and site reconstruction (RMSE ≈0.005).\n– Implemented a dual CGAN conditioned on band gap for site and lattice generation (R2 = 0.96 site, 0.63 lattice).\nProject Intern – Smart Laboratory on Clean Rivers (SLCR)\nJan. 2025 – Jul. 2025\nAI and IoT for River Monitoring\nIIT (BHU), Varanasi\n– Developed a MobileNetV3 encoder–decoder for real-time river segmentation on images and video streams.\n– Implemented Shi–Tomasi + Lucas–Kanade optical flow for river-surface velocity, overlaid as smoothed vector fields on live feeds.\n– Built data pipelines (preprocessing, augmentation, visualization) and drafted an IoT water-quality Decision Support System proposal.\nProjects\nFALCON-IR – GNSS-Denied UAV Geo-Localization | PyTorch, FFT, LoFTR/XoFTR, TensorRT, Jetson\nChallenge\n– Co-developed an offline thermal-to-satellite localizer for the ideaForge Inter IIT Tech Meet 15.0 challenge, matching 320×256\nLWIR frames to CartoSat-3 PAN maps within a ±5 km prior.\n– Combined MIND/Log-Gabor features, dual-CNN FFT masked-NCC search, fine-tuned LoFTR/XoFTR, 4-DoF PnP, and\nLK/MIND + tilted-view fallbacks in a 4-stage pipeline.\n– Evaluated on 15 W Jetson Orin NX: 4,371/5,000 (Dahisar) and 3,507/5,000 (Pokhran) over 500 frames each, with 4/0 wrong\nfixes; Orin Nano averaged 8.23/10.69 s/frame with 0 timeouts.\nKahiye – Multilingual AI Banking Voice Agent | FastAPI, LangGraph, Gemini, PostgreSQL, LiveKit\nGitHub\n– Built a multilingual AI banking assistant supporting English, Hindi and Hinglish through LangGraph conversation workflows,\nGemini-based structured intent extraction, and context-aware dialogue management.\n– Implemented hybrid BM25 + vector retrieval over approved banking documents, citation-grounded responses, and\nPostgreSQL-backed session state with verification, confirmation and replay protection for simulated banking actions.\n– Integrated LiveKit and Sarvam for real-time speech, human-agent handoff and an operator console; deployed React and FastAPI\nservices with 48 passing automated Python tests.\nPoshan Sajag – AI Copilot for Child Nutrition Monitoring | LightGBM, FastAPI, React, PWA\nGitHub\n– Developed an offline-first AI decision-support prototype for Anganwadi workers, combining WHO-rule safeguards with\nLightGBM-based 60-day malnutrition-risk ranking and explainable follow-up recommendations.\n– Built a Hindi-enabled React PWA with Dexie/Workbox offline storage and synchronization, voice-input fallbacks, role-specific\ndashboards, referral workflows and a FastAPI backend.\n– Backtested on 151 synthetic risk-onset cases; top-5 weekly review lists flagged 76.8% before onset versus 67.5% for a\ngrowth-only baseline. Documented fairness gaps and limits to field validation.\nAndaaz – Multimodal Video-to-Recipe AI | Python, Whisper, Gemini, React, AWS\nGitHub\n– Built an end-to-end multimodal AI pipeline converting Hindi/Hinglish cooking videos into structured recipes using Whisper\ntranscription, Gemini visual analysis, and schema-validated extraction.\n– Developed an evidence-grounded temporal matcher aligning narrated instructions with visual actions, rejecting contradictory or\nambiguous matches, preserving timestamps, and requesting clarification for missing quantities.\n– Deployed an AWS serverless workflow using S3, Lambda, Step Functions, DynamoDB, Cognito and Amplify; added automated\ntests, evaluation checks and a React interface for evidence review and recipe revision.",
+    "links": [
+      {
+        "url": "mailto:gauravsingh70800@gmail.com",
+        "label": "gauravsingh70800@gmail.com",
+        "box": [
+          8.0328,
+          5.2585,
+          22.7997,
+          1.7773
+        ]
+      },
+      {
+        "url": "tel:+917080065387",
+        "label": "Call Gaurav Singh",
+        "box": [
+          32.0127,
+          5.2585,
+          14.0042,
+          1.7773
+        ]
+      },
+      {
+        "url": "https://linkedin.com/in/gaurav-singh-rc",
+        "label": "linkedin.com/in/gaurav-singh-rc",
+        "box": [
+          47.1971,
+          5.2585,
+          24.2936,
+          1.7773
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC",
+        "label": "github.com/GauravSRC",
+        "box": [
+          72.6709,
+          5.2585,
+          19.1786,
+          1.7773
+        ]
+      },
+      {
+        "url": "https://summerofcode.withgoogle.com/programs/2026/projects/ogwhB7zA",
+        "label": "Optimizing Casanovo for Real-Time De Novo Peptide Sequencing\n–",
+        "box": [
+          5.0812,
+          19.4577,
+          45.1121,
+          1.761
+        ]
+      },
+      {
+        "url": "https://gist.github.com/GauravSRC/3b255b89e65e1acd1b83b368ee665ba8",
+        "label": "Final Report",
+        "box": [
+          51.3623,
+          19.4577,
+          9.6881,
+          1.761
+        ]
+      },
+      {
+        "url": "https://drive.google.com/drive/u/1/folders/1Gim7Kci3bClTWbz6lEr_k6ArcLMlffZO",
+        "label": "AI for Materials Discovery – Crystal Structure Prediction\n–",
+        "box": [
+          5.0812,
+          31.0745,
+          39.9855,
+          1.761
+        ]
+      },
+      {
+        "url": "https://www.interiit-techmeet.com/problem-statement?domain=high-prep",
+        "label": "Challenge",
+        "box": [
+          85.8377,
+          50.0312,
+          8.9235,
+          1.761
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/kahiye-au-voice-agent",
+        "label": "GitHub · kahiye-au-voice-agent",
+        "box": [
+          87.4812,
+          60.5976,
+          7.2801,
+          1.7611
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/Poshan-Sajag",
+        "label": "GitHub · Poshan-Sajag",
+        "box": [
+          87.4812,
+          71.164,
+          7.2801,
+          1.7611
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/andaaz",
+        "label": "GitHub · andaaz",
+        "box": [
+          87.4812,
+          81.7304,
+          7.2801,
+          1.7611
+        ]
+      }
+    ]
+  },
+  {
+    "src": "/resume-pages/page-2.svg",
+    "width": 612.0,
+    "height": 792.0,
+    "text": "DocTalk – AI Voice Agent | Python, LangGraph, RAG, Vector DB, HuggingFace\nGitHub\n– Tackled a real problem: insurance customers struggle to query complex policy documents without technical help.\n– Built a voice-to-voice LangGraph pipeline with RAG, smart query routing, multi-document comparison and source citations.\n– Deployed live on HuggingFace Spaces; users query company policy documents by voice.\nReal-Time Image Dehazing Using cGAN with CBAM Attention | Python, PyTorch, GANs, Gradio\nGitHub\n– Developed real-time dehazing for foggy driving scenes, trained on paired RESIDE-6K data.\n– Enhanced the cGAN with CBAM attention and a frequency-domain FFT loss for sharper reconstruction.\n– Achieved 24.43 PSNR and 0.916 SSIM; deployed an interactive Gradio demo on HuggingFace Spaces.\nRoad Segmentation using MobileNetV3 Large | Python, PyTorch, OpenCV, Roboflow\nGitHub\n– Curated a dataset of 4k+ road images with masks using Roboflow for autonomous lane segmentation.\n– Compared UNet, UNet++, MobileNet+UNet and EfficientNet+UNet; selected LRASPP MobileNetV3 for the best speed/accuracy.\n– Fine-tuned with progressive layer unfreezing to 0.9 IoU; added RANSAC lane-centerline estimation for navigation.\nDrishti – Explainable Drone-Based Disaster Recognition | PyTorch, Transfer Learning, Grad-CAM, Gradio\nGitHub\n– Classified drone frames into 5 classes (collapse, fire, flood, accident, normal) on AIDER; deduplicated via perceptual hashing and\ncompared MobileNetV3 vs EfficientNet-B0 with two-stage fine-tuning and mixed precision.\n– Reached 97.9% test accuracy and 0.96 macro-F1 on an untouched test set; temperature scaling cut calibration error (ECE) from\n0.149 to 0.010, auto-handling 99.4% of frames and routing the rest to a human.\n– Deployed a Gradio app with Grad-CAM explanations, a tiled area-scan map of hazards without box labels, and an India-specific\nresponse playbook (NDRF, 108, 112).\nUDB LLM Pilot – RISC-V Parameter Extraction | Python, LLM Evaluation, YAML/JSON\nGitHub\n– Built a pipeline extracting CSR-field excerpts and querying LLMs with strict JSON prompts.\n– Compared outputs against canonical ground truth, producing per-model metrics and structured diffs.\n– Added a human-review queue for low-confidence cases, enabling hallucination detection.\nTechnical Skills\nLanguages: Python, C++, C, SQL, JavaScript, TypeScript\nML / DL: PyTorch, Scikit-Learn, LightGBM, OpenCV, Transformers, CNNs, ViTs, GANs, YOLO, LoFTR/XoFTR, Grad-CAM,\nRoboflow\nComputer Vision & Geospatial: Cross-modal Image Matching, MIND/Log-Gabor, FFT/NCC Registration, RANSAC/PnP,\nCamera Geometry, Optical Flow, GeoTIFF\nGenAI & Agents: LangGraph, LangChain, RAG, Vector DBs, Gemini, Whisper, Sarvam, LiveKit, LLM Evaluation, Agentic AI\nML Systems & Optimization: torch.profiler, torch.compile, CUDA Graphs, FP16/BF16, FlashAttention, Knowledge Distillation,\nTensorRT, Jetson Orin, Quantization, Pruning\nBackend, Data & DevOps: FastAPI, React, Vite, Gradio, PostgreSQL, SQLAlchemy, Supabase, Docker, Git/GitHub, CI/CD,\npytest, MLflow, AWS (Lambda, S3, DynamoDB), Azure, TorchServe\nCoursework: DBMS, OOPs, Operating Systems, Computer Networks, System Design Basics, ML, DL\nProblem Solving: 600+ DSA problems across LeetCode, Codeforces, GeeksforGeeks, CodeChef\nPositions of Responsibility\nTeam AVERERA (Autonomous Vehicles), IIT (BHU)\nJun. 2024 – Feb. 2026\nProject Manager, Autonomy (Jul. 2025 – Feb. 2026); Junior Team Member (Jun. 2024 – Jun. 2025)\n– Led the perception stack: task allocation, integration testing and milestone reporting.\n– Developed CV models for lane segmentation, lane keeping, obstacle avoidance and path planning; represented the team at I-DAPT\nIIT (BHU) and Inter IIT Tech Meet 13.0 R&D Expo, IIT Bombay.\nInduction Mentor – Student Counselling Services, IIT (BHU)\nAug. 2024 – Nov. 2024\nMentored first-year students for a smooth transition to campus life\nOther: Junior Member, ROBOREG (Robotics Research Group); Mechanical Team, Robocon; Junior Secretariat, IIT BHU MUN;\nMarketing, Spardha & Team AVERERA.\nAchievements & Certifications\n• Selected as a Google Summer of Code 2026 contributor with OpenMS Inc.\n• Best Solution, Innovative AI Challenge 2024 (Emotion-Emulating Visual AI Chatbot).\n• Finalist in national-level hackathons, including Scaler × Wispr – India Runs on Voice , InMobi AI Kaushal , and hackathons by\nAmerican Express and Amazon.\n• Secured the KAF81 Scholarship\nafter interview among top students across the college.\n• Qualified JEE Advanced, top ∼1% among over 1 million candidates.\n• Certifications: Deep Learning (NPTEL, IIT Madras); Machine Learning (Coursera); Competitive Programming Bootcamp (IICPC);\nQuantum Communication & ML (I-DAPT Hub, IIT BHU).",
+    "links": [
+      {
+        "url": "https://github.com/GauravSRC/doctalk",
+        "label": "GitHub · doctalk",
+        "box": [
+          87.4812,
+          2.8028,
+          7.2801,
+          1.7611
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/image-dehazing-using-cgan",
+        "label": "GitHub · image-dehazing-using-cgan",
+        "box": [
+          87.4812,
+          9.2181,
+          7.2801,
+          1.7611
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/IITBHU_ROAD-_SEGMENTATION",
+        "label": "GitHub · IITBHU_ROAD-_SEGMENTATION",
+        "box": [
+          87.4812,
+          15.6335,
+          7.2801,
+          1.7611
+        ]
+      },
+      {
+        "url": "https://www.kaggle.com/datasets/gauravsrc/iitbhu-roads-dataset",
+        "label": "dataset",
+        "box": [
+          13.4222,
+          17.7908,
+          6.1067,
+          1.2578
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/drishti-disaster-ai",
+        "label": "GitHub · drishti-disaster-ai",
+        "box": [
+          87.4812,
+          22.0487,
+          7.2801,
+          1.7611
+        ]
+      },
+      {
+        "url": "https://github.com/GauravSRC/riscv-specifications-param.-extraction",
+        "label": "GitHub · riscv-specifications-param.-extraction",
+        "box": [
+          87.4812,
+          32.6153,
+          7.2801,
+          1.761
+        ]
+      },
+      {
+        "url": "https://hackos.scaler.com/wispr/",
+        "label": "Scaler × Wispr – India Runs on Voice ,",
+        "box": [
+          41.023,
+          80.6736,
+          26.4477,
+          1.258
+        ]
+      },
+      {
+        "url": "https://www.inmobi.com/ai-kaushal",
+        "label": "InMobi AI Kaushal ,",
+        "box": [
+          68.0559,
+          80.6736,
+          14.0907,
+          1.258
+        ]
+      },
+      {
+        "url": "https://kaf81.org/index.html",
+        "label": "KAF81 Scholarship",
+        "box": [
+          14.5109,
+          83.5668,
+          16.5436,
+          1.258
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+@media(min-width:681px) and (max-width:820px) {
+  .hero .hero-text {max-width:65%}
+  .hero .position {text-wrap:balance}
+  .hero .hero-text h1 {font-size:clamp(3.2rem,7vw,3.7rem)}
+  .hero .socials {width:100%;margin-left:-10px}
+  .hero .socials:before {display:none}
+}
+@media(max-width:680px) {
+  .hero .hero-actions {row-gap:12px}
+  .hero .socials {height:clamp(105px,32vw,146px);align-items:center;width:53%}
+  .hero {padding-bottom:12px}
+}
+@media(max-width:360px) {
+  .hero-art {max-width:43%}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .btn,.socials a,header nav a,.work-card,.card-body h3 a,.contribution,.experience,
+  .topics > div, .contact .bio img {
+    transition:color var(--time),background-color var(--time),border-color var(--time),
+      box-shadow 240ms ease,translate 240ms ease,scale 280ms ease;
+  }
+  header nav a {position:relative}
+  header nav a:after {
+    content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 190ms ease;
+  }
+  header nav a:is(:hover,:focus-visible):after {transform:scaleX(1)}
+  .cover img {transition:transform 440ms cubic-bezier(.2,.75,.25,1)}
+  .work-card,.experience,.contribution,.topics > div {isolation:isolate;position:relative}
+  .work-card:before,.experience:before,.contribution:before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(300px circle at var(--spot-x,50%) var(--spot-y,50%),
+      color-mix(in srgb,var(--accent) 9%,transparent),transparent 98%);
+    opacity:0;transition:opacity 220ms ease;
+  }
+  .experience:after,.contribution:after,.topics > div:after {
+    content:"";position:absolute;left:0;top:-1px;height:2px;background:var(--accent);width:100%;
+    transform-origin:left;transform:scaleX(0);transition:transform 360ms ease;
+  }
+  .topics > div:after {top:auto;bottom:-6px}
+  .row:is(:focus-visible,:focus-within):after,.topics > div:focus-within:after {transform:scaleX(1)}
+  .work-card:focus-within {border-color:var(--accent)}
+  .section h2:before {transform-origin:center bottom;transition:transform 180ms ease}
+  @supports (animation-timeline: scroll()) {
+    body:before {
+      content:"";position:fixed;z-index:9;top:0;left:0;width:100%;height:2px;
+      pointer-events:none;background:var(--accent);transform-origin:left;
+      transform:scaleX(0);
+      animation-name:reading;
+      animation-duration:auto;
+      animation-fill-mode:both;
+      animation-timing-function:linear;
+      animation-timeline:scroll(root);
+    }
+    @keyframes reading {from {transform:scaleX(0)}to {transform:scaleX(1)}}
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .work-card:hover:before,.contribution:hover:before,.experience:hover:before {opacity:1}
+  .work-card:not(.compact):hover {
+    translate:0 -4px;border-color:color-mix(in srgb,var(--accent) 64%,var(--line));
+    box-shadow:0 10px 35px color-mix(in srgb,var(--accent) 6%,transparent);
+  }
+  .work-card:hover .cover img {transform:scale(1.055) translateX(var(--pan,0px))}
+  .row:hover:after,.topics > div:hover:after {transform:scaleX(1)}
+  .compact:hover {border-color:var(--accent)}
+  .topics > div:hover,.btn:hover,.socials a:hover {translate:0 -3px}
+  .btn:active,.socials a:active {translate:0 0}
+  .section h2:hover:before {transform:scaleY(1.24)}
+  .bio:hover img {scale:1.055;box-shadow:0 0 0 3px var(--accent)}
+}
+@media print {body:before {display:none}}

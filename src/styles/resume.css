@@ -1,28 +1,27 @@
-.cv {max-width:840px}
-.cv-controls,.cv-heading,.cv-contact {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px}
-.cv-controls {margin-bottom:36px}
-.cv h1 {margin-bottom:12px}
-.cv-contact {justify-content:flex-start;margin-top:12px}
-.cv article a {display:inline-flex;gap:5px;align-items:center;color:var(--accent)}
-.cv h2 {font-size:1.7rem;border-bottom:1px solid var(--line);padding-bottom:12px;margin:36px 0 22px}
-.cv h3 {font-size:1.16rem}
-.cv-heading span {color:var(--muted);font-family:var(--mono);font-size:.92rem}
-.cv section {margin-bottom:22px}
-.cv-role {margin-top:3px;font-weight:520}
-.cv-pr,.cv article p {margin-top:5px}
-.print-title {display:none}
-@page {size:A4;margin:13mm 15mm}
+.cv {max-width:960px}
+.cv-controls,.cv-actions,.cv-toolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.cv-actions {gap:20px}
+.cv-controls {margin-bottom:22px}
+.cv-toolbar {color:var(--muted);min-height:44px;gap:8px;margin-bottom:10px}
+.cv-toolbar button {font-size:.95rem;color:var(--accent)}
+#sheets {border-radius:4px;overflow-x:auto}
+.cv-sheet {position:relative;isolation:isolate;background:white}
+.cv-sheet+.cv-sheet {margin-top:24px}
+.cv-sheet img {display:block;width:100%;height:auto}
+.enlarged .cv-sheet {width:max(860px,145%)}
+.cv-sheet a {position:absolute;border-radius:2px}
+.cv-sheet a:hover {background:#11684c1c}
+.cv-sheet a:focus-visible {outline-color:#11684c}
+@media(max-width:460px) {
+  .cv-actions {gap:14px}
+  .cv-actions .btn {padding-inline:12px;min-height:44px}
+  .cv-actions a,.cv-toolbar button {font-size:.9rem}
+}
 @media print {
-  :root,:root[data-theme] {--bg:white;--text:#13261f;--muted:#273a36;--accent:#115940;--line:#afc4bb;color-scheme:light}
-  header,footer,.skip,.cv-controls,.cv article .screen-link,.cv .icon {display:none}
-  .cv {width:100%;padding:0;max-width:none;font-size:10pt;line-height:1.32}
-  .cv h1 {font-size:26pt;margin-bottom:3pt}
-  .cv .position,.cv-heading span {font-size:9pt}
-  .cv-contact {margin-top:4pt}
-  .cv article a {text-decoration:underline;text-underline-offset:1pt;display:inline}
-  .cv h2 {font-size:13pt;margin:9pt 0 6pt;padding-bottom:3pt;color:var(--accent)}
-  .cv h3 {font-size:10.5pt}
-  .cv section {margin-bottom:5pt;break-inside:avoid}
-  .cv article p,.cv-role,.cv-pr {margin-top:1.5pt}
-  .print-title {display:inline}
+  @page {size:letter;margin:0}
+  header,footer,.skip,.cv-controls,.cv-toolbar,.cv>.back,body:before {display:none}
+  .wrap.cv,#sheets,.cv .cv-sheet {width:100%;max-width:none;padding:0;margin:0;border:none;overflow:visible;border-radius:0}
+  .cv-sheet {break-inside:avoid}
+  .cv-sheet+.cv-sheet {break-before:page}
+  body {background:white}
 }
