@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import {projects} from '../../data/work';
+import {profile} from '../../data/profile';
+const archive = await projects();
+const filters = ['All', ...new Set(archive.map(p=>p.data.category))];
+---
+<Base title={'Work archive — '+profile.name} description="Browse my machine learning projects, research experiments and open-source work by topic or tool.">
+  <div class="wrap inner archive">
+    <a class="back" href="/"><Icon name="back" size={17}/> Home</a>
+    <h1>Work archive<span>.</span></h1>
+    <div class="toolbar" hidden>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <span class="indicator"></span>
+        {filters.map((filter,i)=><button type="button" aria-pressed={i === 0 ? 'true':'false'}>{filter}</button>)}
+      </div>
+      <label class="search"><Icon name="search"/><span class="sr-only">Search projects and tools</span>
+        <input type="search" placeholder="Search work…" autocomplete="off"/>
+      </label>
+    </div>
+    <h2 class="result-count mono" aria-live="polite">{archive.length} projects</h2>
+    <div class="archive-list">
+      {archive.map(project=><WorkCard project={project} compact/>)}
+    </div>
+    <div class="empty" hidden>
+      <h3>No matching projects</h3>
+      <p>Try a shorter search or clear the category and search together.</p>
+      <button class="btn">Reset filters</button>
+    </div>
+  </div>
+</Base>
+<script>
+  import '../../scripts/archive';
+</script>

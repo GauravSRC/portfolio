@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+import { projects } from '../data/work';
+import { experience, interests } from '../data/experience';
+import { contributions } from '../data/contributions';
+
+const featured = (await projects()).filter(p=>p.data.featured);
+---
+<Base title={profile.name+' — '+profile.positioning} description={profile.intro+' Explore my work on peptide sequencing, crystal structures, perception and voice AI.'}>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-text">
+        <div class="position mono">{profile.positioning}</div>
+        <h1 id="name">{profile.name}<span>.</span></h1>
+        <p class="intro">{profile.intro}</p>
+        <p class="summary">{profile.summary}</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">Explore work <Icon name="down" /></a>
+          <a class="btn" href="/resume/"><Icon name="file" /> Résumé</a>
+          <div class="socials">
+            <a class="icon-btn" href={profile.github} aria-label="GitHub" title="GitHub"><Icon name="github" size={21}/></a>
+            <a class="icon-btn" href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" size={22}/></a>
+            <a class="icon-btn" href={`mailto:${profile.email}`} aria-label="Email Gaurav" title="Email"><Icon name="mail" size={21}/></a>
+          </div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="/figures/lattice.svg" alt="" width="520" height="430" fetchpriority="high" />
+        <figcaption class="mono">Crystal lattice <span>/</span> Illustration</figcaption>
+      </figure>
+    </section>
+    <section id="work" class="section selected">
+      <div class="section-title">
+        <h2>Selected work</h2>
+        <a class="action" href="/work/">View all work <Icon name="arrow" size={18}/></a>
+      </div>
+      <div class="cards">
+        {featured.map(project=><WorkCard project={project} />)}
+      </div>
+      <p class="figure-note">The illustrations show concepts from each project. All measured results are in the case studies.</p>
+    </section>
+    <section id="research" class="section">
+      <h2>Research interests</h2>
+      <div class="topics">
+        {interests.map((topic,i)=><div>
+          <span class="mono">0{i+1} /</span>
+          <h3>{topic.name}</h3>
+          <p>{topic.question}</p>
+          <a class="action" href={`/work/${topic.slug}/`}>{topic.title} <Icon name="arrow" size={16}/></a>
+        </div>)}
+      </div>
+    </section>
+    <section id="experience" class="section">
+      <div class="section-title">
+        <h2>Experience</h2>
+        <a class="action" href="/resume/">Résumé <Icon name="arrow" size={18}/></a>
+      </div>
+      {experience.map(item=><article class="experience row">
+        <div class="meta">{item.dates}</div>
+        <div><h3>{item.organization}</h3><div class="role">{item.role}</div></div>
+        <div><p>{item.description}</p>
+          {item.url && <a class="action" href={item.url}>{item.link} <Icon name={item.url.startsWith('https')?'external':'arrow'} size={16}/></a>}
+        </div>
+      </article>)}
+    </section>
+    <section id="open-source" class="section">
+      <div class="section-title">
+        <h2>Open source</h2>
+        <a class="action" href={profile.github}>GitHub <Icon name="external" size={17}/></a>
+      </div>
+      {contributions.map(pr=><a class="row contribution" href={pr.url}>
+        <span class="mono"><Icon name="merge"/>{pr.repo} #{pr.number}</span>
+        <span>{pr.title}</span>
+        <span class="merged">{pr.status} <Icon name="external" size={16}/></span>
+      </a>)}
+    </section>
+    <Contact />
+  </div>
+</Base>

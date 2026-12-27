@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { pagePath, actions, type Project } from '../data/work';
+import { covers } from '../art/studies';
+interface Props { project: Project; compact?: boolean }
+const {project, compact} = Astro.props;
+const {data,id} = project;
+const illustrated = !compact && covers.some(cover=>cover.id===id);
+const resources = actions(project);
+const primary = data.study ? pagePath(project) : resources[0]?.url;
+const categories = [data.role, data.team, data.status, data.category, ...data.tools, data.dates].filter(Boolean);
+---
+<article class:list={['work-card', {compact}]} data-category={data.category}
+  data-index={compact ? [data.title, data.summary, ...categories].join(' ').toLowerCase() : undefined}>
+  {illustrated && <div class="cover">
+    <img src={`/figures/${id}.svg`} width="780" height="220" alt="" loading="lazy" />
+    <span class="plate mono" title="Conceptual illustration" aria-label="Conceptual illustration">Fig. {String(data.featured).padStart(2,'0')}</span>
+  </div>}
+  <div class="card-body">
+    <div class="meta">{[data.team, data.role].filter(Boolean).join(' · ')}</div>
+    <h3><a href={primary}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <ul class="tags" aria-label="Topics">{data.tools.map(t=><li>{t}</li>)}</ul>
+  </div>
+  <div class="card-actions">
+    {data.study && <a class="action" href={primary} aria-label={`Case study for ${data.title}`}>Case study <Icon name="arrow" size={17}/></a>}
+    {resources.filter(l=>['Code','Demo'].includes(l.label) || !data.study).map(item=>
+      <a href={item.url} aria-label={`${item.label} for ${data.title}`}>{item.label}<Icon name="external" size={15}/></a>)}
+  </div>
+</article>

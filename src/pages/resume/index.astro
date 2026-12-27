@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { profile } from '../../data/profile';
+import { experience } from '../../data/experience';
+import { contributions } from '../../data/contributions';
+import { projects, pagePath } from '../../data/work';
+import '../../styles/resume.css';
+const selected = (await projects()).filter(p=>p.data.featured && p.data.study);
+---
+<Base title={'Résumé — '+profile.name} description={profile.name+' at '+profile.institution+'. Experience, education, projects and open-source contributions.'}>
+  <div class="wrap inner cv">
+    <div class="cv-controls">
+      <a class="back" href="/"><Icon name="back" size={17}/> Home</a>
+      <a class="btn primary" href={profile.pdf} download><Icon name="download" /> Download PDF</a>
+    </div>
+    <article>
+      <h1>{profile.name}</h1>
+      <p class="position mono">{profile.positioning}</p>
+      <div class="cv-contact">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.github}>GitHub <Icon name="external" size={15}/></a>
+        <a href={profile.linkedin}>LinkedIn <Icon name="external" size={15}/></a>
+      </div>
+      <h2>Education</h2>
+      <div class="cv-heading"><h3>{profile.institution}</h3><span>{profile.years}</span></div>
+      <p>{profile.degree} · Expected graduation {profile.graduation}</p>
+      <h2>Experience and leadership</h2>
+      {experience.map(e=><section>
+        <div class="cv-heading"><h3>{e.organization}</h3><span>{e.dates}</span></div>
+        <div class="cv-role">{e.role}</div>
+        <p>{e.description}</p>
+      </section>)}
+      <h2>Selected work</h2>
+      {selected.map(p=><section>
+        <h3>
+          <a class="screen-link" href={pagePath(p)}>{p.data.title} <Icon name="arrow" size={16}/></a>
+          <span class="print-title">{p.data.title}</span>
+        </h3>
+        <p>{p.data.summary}</p>
+      </section>)}
+      <h2>Open source</h2>
+      {contributions.map(pr=><div class="cv-pr"><a href={pr.url}>{pr.repo} #{pr.number}</a> · {pr.title} ({pr.status.toLowerCase()})</div>)}
+    </article>
+  </div>
+</Base>

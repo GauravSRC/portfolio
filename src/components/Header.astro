@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import {profile} from '../data/profile';
+const links = [
+  ['Work', '/#work'], ['Research', '/#research'], ['Experience', '/#experience'],
+  ['Open source', '/#open-source'], ['Contact', '/#contact']
+];
+---
+<header id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label={profile.name + ' home'}>
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M31 10.5 18 3 5 10.5v15L18 33l13-7.5V17L18 24l-6-3.5v-6l6-3.5 6.5 3.6"/>
+        <circle cx="31" cy="10.5" r="2" fill="currentColor"/>
+      </svg>{profile.name}
+    </a>
+    <div class="controls">
+      <button class="icon-btn theme" hidden aria-label="Use light theme">
+        <Icon name="sun" size={20}/><Icon name="moon" size={20}/>
+      </button>
+      <button hidden class="icon-btn menu" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation">
+        <Icon name="menu" size={21}/><Icon name="close" size={21}/>
+      </button>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      {links.map(([label,href])=><a href={href}>{label}{label==='Contact' && <Icon name="external" size={15}/>}</a>)}
+    </nav>
+  </div>
+</header>
+<script>
+  import '../scripts/navigation';
+</script>

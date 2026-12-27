@@ -1,0 +1,15 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+---
+<footer>
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+    <a class="footer-name" href="/">{profile.name}</a>
+    <div class="flex flex-wrap items-center gap-x-6">
+      <a href="/work/">All work</a>
+      <a href="/resume/">Résumé</a>
+      <a href={`mailto:${profile.email}`}>Email</a>
+      <a href="#top">Back to top <Icon name="up" size={16}/></a>
+    </div>
+  </div>
+</footer>

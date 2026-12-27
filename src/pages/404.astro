@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found — Gaurav Singh" description="Find Gaurav Singh’s projects or return home." noindex>
+  <div class="wrap inner error">
+    <div class="meta">Error 404</div>
+    <h1>Page not found<span>.</span></h1>
+    <p class="lead">This address may have changed. Find the project in the archive or return home.</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="/" class="btn primary"><Icon name="back"/> Home</a>
+      <a href="/work/" class="btn">All work <Icon name="arrow"/></a>
+    </div>
+  </div>
+</Base>
