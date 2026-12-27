@@ -61,5 +61,5 @@
   .prose {font-size:1.04rem}
   .pipeline ol,.pipeline li {flex-direction:column;gap:8px}
   .pipeline .icon {transform:rotate(90deg)}
-  .prose :is(th,td) {padding:9px 10px}
+  .prose :is(th,td) {min-width:auto;padding:10px 6px;font-size:.875rem}
 }

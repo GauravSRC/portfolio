@@ -38,9 +38,9 @@ The profiling setup used Casanovo 5.0.0, PyTorch 2.7.1 and the [multi-enzyme tes
 
 For [pull request #651](https://github.com/Noble-Lab/casanovo/pull/651), I adapted vectorization work by [haleelsada](https://github.com/haleelsada/casanovo_cpu/commit/37d9ea2). I deferred CPU transfers of finished scores and let the scoring function accept tensors while retaining its NumPy interface. This path keeps sequential beam search.
 
-The PR reports **autoregressive throughput** on an NVIDIA L4 with 5,000 spectra per measurement. The comparison covers the bundle of patches tested in the PR. Each row uses the same batch size for both runs.
+The PR reports **autoregressive throughput** on an NVIDIA L4 with 5,000 spectra per measurement. The before and patched columns show spectra per second for the same batch size. Each ratio covers the bundle of patches tested in the PR.
 
-| Batch | Before (spectra/s) | Patched (spectra/s) | Ratio |
+| Batch | Before | Patched | Ratio |
 | ---: | ---: | ---: | ---: |
 | 8 | 14.1 | 14.7 | 1.04× |
 | 32 | 43.1 | 46.4 | 1.08× |
